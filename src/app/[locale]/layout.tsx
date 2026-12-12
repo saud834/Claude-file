@@ -12,6 +12,8 @@ import { pageLocale, SITE_URL } from "@/lib/site";
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) };
 export const viewport: Viewport = { themeColor: "#102D25" };
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
+// Pages are static, so the CDN would keep them for a year; refreshing hourly lets a deploy show up without a manual purge.
+export const revalidate = 3600;
 
 export default async function Layout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale, d } = await pageLocale(params);

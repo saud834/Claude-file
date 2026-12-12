@@ -1,0 +1,22 @@
+name: Checks
+
+# Runs on every push and pull request. CranL deploys main on its own, so a red
+# check here means the live site may already carry the problem: fix it first.
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:db
+      - run: npm run build
