@@ -21,7 +21,7 @@ await db.exec(`
   alter table storage.objects enable row level security;
   grant usage on schema storage to anon, authenticated; grant all on storage.objects to anon, authenticated;
 `);
-for (const m of ["0001_init.sql", "0002_procurement.sql"])
+for (const m of ["0001_init.sql", "0002_procurement.sql", "0003_coffee.sql"])
   await db.exec(readFileSync(new URL(`../supabase/migrations/${m}`, import.meta.url), "utf8"));
 
 const ADMIN = "00000000-0000-0000-0000-000000000001", OUTSIDER = "00000000-0000-0000-0000-000000000002";
